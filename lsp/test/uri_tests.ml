@@ -1,14 +1,20 @@
 open Lsp
 
+let normalize_path =
+  if Sys.win32 then
+    Filename.concat "/"
+  else
+    fun x ->
+  x
+
 let%expect_test "test uri parsing" =
   let uri = Uri.t_of_yojson (`String "file:///Users/foo") in
-  print_endline (Uri.to_path uri);
-  [%expect {|
-    /Users/foo |}];
+  print_endline (normalize_path @@ Uri.to_path uri);
+  [%expect {| /Users/foo |}];
   print_endline (Uri.to_string uri);
   [%expect {| file:///Users/foo |}];
   let uri = Uri.t_of_yojson (`String "file:///c:/Users/foo") in
-  print_endline (Uri.to_path uri);
+  print_endline (normalize_path @@ Uri.to_path uri);
   [%expect {| /c:/Users/foo |}];
   print_endline (Uri.to_string uri);
   [%expect {|
