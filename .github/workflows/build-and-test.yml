@@ -39,12 +39,6 @@ jobs:
         with:
           node-version: 16.x
 
-      - name: hoge
-        run: |
-          echo $PATH
-          dune exec --no-build -- echo $PATH
-          dune exec --no-build -- which yarn
-
       - name: Install npm packages
         run: yarn --frozen-lockfile
         working-directory: ocaml-lsp-server/test/e2e
@@ -53,6 +47,12 @@ jobs:
         uses: ocaml/setup-ocaml@v2
         with:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
+
+      - name: hoge
+        run: |
+          echo $PATH
+          dune exec --no-build -- echo $PATH
+          dune exec --no-build -- which yarn
 
       - name: Install opam packages
         run: opam install .
