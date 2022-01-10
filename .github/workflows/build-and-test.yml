@@ -51,8 +51,8 @@ jobs:
       - name: hoge
         run: |
           echo $PATH
-          dune exec --no-build -- echo $PATH
-          dune exec --no-build -- which yarn
+          opam exec -- dune exec --no-build -- echo $PATH
+          opam exec -- dune exec --no-build -- which yarn
 
       - name: Install opam packages
         run: opam install .
